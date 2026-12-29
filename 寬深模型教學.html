@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>寬深模型 超級新手教學</title>
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#1f2a28;--mute:#5d6b68;--line:#d9dfdc;--ac:#0f6b5c;--ok:#e2f3ea;--no:#fbe6e3;--neg:#b23a2b}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#151b1a;--card:#1e2625;--ink:#e6ecea;--mute:#9fb0ac;--line:#35413f;--ac:#5cc7b2;--ok:#173b2a;--no:#43211d;--neg:#f29a8d}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.9 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+main{max-width:720px;margin:auto;padding:22px 18px 60px}h1{font-size:28px;line-height:1.3;margin:10px 0}h2{font-size:26px;line-height:1.4;margin:6px 0 12px;outline:none}h3{font-size:20px;margin:26px 0 4px}p{margin:12px 0}
+a{color:var(--ac)}.mute,.part{color:var(--mute);font-size:16px}.part{margin:26px 0 0}
+.f,.key,.quiz{border-radius:8px;padding:12px 18px;margin:16px 0}.f{background:var(--card);border:1px solid var(--line)}.key{background:var(--ok)}.quiz{border:2px solid var(--ac)}.quiz p{margin:6px 0}
+.tw{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:17px;background:var(--card);font-variant-numeric:tabular-nums}td,th{border:1px solid var(--line);padding:8px 11px;text-align:left}.best>*{background:var(--ok);font-weight:700}
+button,select{font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px 16px;cursor:pointer}button:disabled{opacity:.45;cursor:default}.go{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.quiz button{margin:5px 8px 5px 0}.quiz .y{background:var(--ok);border-color:var(--ac)}.quiz .n{background:var(--no);border-color:var(--neg)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.bar select{flex:1;min-width:200px}footer{display:flex;justify-content:space-between;gap:10px;margin-top:34px}
+.darts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:16px 0}.darts div{text-align:center;font-size:17px;line-height:1.6}.darts svg{width:170px;display:block;margin:0 auto 4px}
+.st{display:grid;grid-template-columns:6em 1fr 4.5em;gap:10px;align-items:center;font-size:16px;margin:9px 0}.st>span:nth-child(2){display:flex;gap:2px}.st i{height:26px;font-style:normal;font-size:14px;line-height:26px;color:var(--bg);text-align:center;border-radius:3px}.b1{background:var(--ac)}.b2{background:var(--neg)}.lg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin:0 6px 0 12px;vertical-align:-1px}
+.net{display:block;width:100%;max-width:560px;margin:16px auto}.net text{fill:var(--ink);font-size:15px;text-anchor:middle}.net line{stroke:var(--mute);stroke-width:1}.net circle,.net rect{fill:var(--card);stroke:var(--ac);stroke-width:2}.sl{display:grid;grid-template-columns:7em 1fr 3em;gap:10px;align-items:center;margin:8px 0}.sl input{width:100%;accent-color:var(--ac)}
+@media print{section[hidden]{display:block!important}.bar,footer{display:none}}
+</style></head><body><main>
+</head><body><main>
+<a href="AI考試詳解.html#q2">← 回到第 2 題</a>
+<h1>寬深模型 超級新手教學</h1>
+<p class="mute">英文是 Wide and Deep。不用先懂 AI，會加減就可以。一課只學一件事，懂了再按「下一課」。</p>
+<div class="bar"><select id="sel" aria-label="選擇課程"></select><button id="all">全部展開</button></div>
+
+<section data-t="早餐店要推薦什麼？"><p class="part">第一部分：兩個店員</p><h2></h2>
+<p>你開了一家早餐店。客人點了蛋餅，你想多問一句：<b>「要不要加一杯豆漿？」</b></p>
+<div class="f">推薦對了 → 客人開心，你多賣一杯<br>推薦錯了 → 客人覺得煩</div>
+<p>所以要先猜：<b>這位客人會買的機會有多大？</b></p>
+<p>你請了兩個店員來猜，一個叫<b>阿記</b>，一個叫<b>阿想</b>，方法完全不同。</p>
+<div class="key"><b>這課學到：</b>我們要猜的是「這個客人，會不會買這個東西」。</div></section>
+
+<section data-t="阿記：把看過的組合記下來"><h2></h2>
+<p>阿記有一本筆記本，專門記<b>「點了什麼」加上「推薦什麼」</b>的結果：</p>
+<div class="tw"><table><tr><th>組合</th><th>推薦幾次</th><th>買了幾次</th></tr><tr class="best"><td>蛋餅＋豆漿</td><td>10</td><td>8</td></tr><tr><td>蘿蔔糕＋豆漿</td><td>10</td><td>1</td></tr></table></div>
+<p>下次有人點蛋餅，阿記翻一翻就說：「10 次有 8 次會買，推薦豆漿！」</p>
+<p>這種本事叫<b>記憶</b>，英文是 <b>Memorization</b>。看過的組合，他很有把握。</p>
+<div class="key"><b>這課學到：</b>阿記靠記憶，把常見的組合記得清清楚楚。</div></section>
+
+<section data-t="阿記的弱點：沒看過就不會"><h2></h2>
+<p>今天新推出<b>飯糰</b>。客人點了飯糰，要不要推薦豆漿？</p>
+<p>阿記翻遍筆記本，找不到「飯糰＋豆漿」，只好說：<b>「沒記過，我不知道。」</b></p>
+<div class="quiz" data-ok="1" data-why="筆記本裡沒有「飯糰＋豆漿」這一行，阿記就沒有線索可以用。"><p><b>換你試：</b>哪一種情況會難倒阿記？</p><button>常常出現的老組合</button><button>從來沒出現過的新組合</button></div>
+<div class="key"><b>這課學到：</b>只靠記憶，遇到新組合就沒辦法。</div></section>
+
+<section data-t="阿想：看誰跟誰很像"><h2></h2>
+<p>阿想不背組合。他先幫每種食物打分數，看看它們<b>像不像</b>：</p>
+<div class="tw"><table><tr><th>食物</th><th>有多鹹</th><th>有多飽</th></tr><tr class="best"><td>蛋餅</td><td>8</td><td>6</td></tr><tr class="best"><td>飯糰</td><td>8</td><td>7</td></tr><tr><td>蛋糕</td><td>1</td><td>4</td></tr></table></div>
+<p>飯糰的分數跟蛋餅很接近。阿想說：<b>「點蛋餅的人愛喝豆漿，那點飯糰的人，大概也愛。」</b></p>
+<p>這種舉一反三的本事叫<b>泛化</b>，英文是 <b>Generalization</b>。</p>
+<p class="mute">在真的模型裡，這串分數叫「嵌入」（Embedding）。分數由電腦自己學出來，每一格通常不會寫著「鹹」或「飽」，這裡是為了好懂才取名字。</p>
+<div class="key"><b>這課學到：</b>阿想靠「像不像」，沒看過的組合也能猜。</div></section>
+
+<section data-t="阿想的弱點：想太多"><h2></h2>
+<p>蘿蔔糕也是鹹的、也會飽，跟蛋餅很像。阿想就說：「也推薦豆漿！」</p>
+<p>可是阿記的筆記本寫得很清楚：<b>10 次只有 1 次會買</b>。原來這家店的蘿蔔糕套餐已經附紅茶了，客人不需要再買一杯。</p>
+<p>阿想只看「像不像」，沒注意到這個<b>特別的例外</b>。</p>
+<div class="tw"><table><tr><th></th><th>厲害的地方</th><th>弱點</th></tr><tr><td>阿記</td><td>記得常見組合和例外</td><td>沒看過的就不會</td></tr><tr><td>阿想</td><td>沒看過的也能猜</td><td>容易忽略例外</td></tr></table></div>
+<div class="key"><b>這課學到：</b>兩個人的弱點，剛好是對方的強項。</div></section>
+
+<section data-t="兩個人一起打分數"><p class="part">第二部分：合作</p><h2></h2>
+<p>你想到好辦法：<b>兩個人都打分數，加起來再決定。</b>正的表示「會買」，負的表示「不會買」，0 表示「不知道」。</p>
+<div class="tw"><table><tr><th>客人點了</th><th>阿記</th><th>阿想</th><th>加起來</th><th>會買豆漿的機會</th></tr><tr><td>蛋餅</td><td>＋1</td><td>＋1</td><td>＋2</td><td>約 88%，推薦</td></tr><tr><td>飯糰（新的）</td><td>0</td><td>＋1</td><td>＋1</td><td>約 73%，推薦</td></tr><tr><td>蘿蔔糕（例外）</td><td>−3</td><td>＋1</td><td>−2</td><td>約 12%，不推薦</td></tr></table></div>
+<p>飯糰靠阿想救，蘿蔔糕靠阿記救。三種都處理好了！</p>
+<h3>自己拉拉看</h3>
+<div class="f"><label class="sl"><span>阿記（寬）</span><input type="range" id="w" min="-4" max="4" value="0"><b id="wv"></b></label><label class="sl"><span>阿想（深）</span><input type="range" id="d" min="-4" max="4" value="1"><b id="dv"></b></label><p id="out" aria-live="polite"></p></div>
+<p class="mute">把總分換成 0% 到 100% 的工具叫 Sigmoid。總分 0 就是 50%，越大越接近 100%，越小越接近 0%。店員的分數是為了教學假設的。</p>
+<div class="key"><b>這課學到：</b>兩邊的分數加起來，再換成機會。</div></section>
+
+<section data-t="為什麼叫「寬」和「深」？"><h2></h2>
+<p>阿記就是<b>寬（Wide）</b>，阿想就是<b>深（Deep）</b>。看圖就知道名字怎麼來的：</p>
+<svg class="net" viewBox="0 0 560 300" role="img" aria-label="左邊的寬部分，一排線索直接連到總分；右邊的深部分，線索經過好幾層才連到總分"><g id="net"></g></svg>
+<div class="f"><b>寬：</b>線索排成<b>很寬的一排</b>，每個組合佔一格，直接連到總分，中間沒有別層。<br><b>深：</b>線索要經過<b>一層又一層</b>的計算，疊得很深，才得到分數。</div>
+<p>寬的部分是「線性模型」，也就是每格乘上權重再加起來。深的部分是「深度神經網路」。</p>
+<div class="quiz" data-ok="0" data-why="寬＝記憶，深＝泛化。考試常把這兩個對調。"><p><b>換你試：</b>哪一組配對正確？</p><button>寬＝記憶，深＝泛化</button><button>寬＝泛化，深＝記憶</button></div>
+<div class="key"><b>這課學到：</b>寬像背答案，深像舉一反三。</div></section>
+
+<section data-t="兩個人要一起練習"><h2></h2>
+<p>還有一個重點：阿記和阿想是<b>一起練習</b>的，不是各練各的。</p>
+<div class="f">每次猜完，看<b>加起來的總分</b>錯多少，兩個人<b>同時</b>修正自己。</div>
+<p>這樣他們會分工。阿想已經會的，阿記就不用再背，只要補上阿想會猜錯的例外。</p>
+<p>這叫<b>聯合訓練</b>，英文是 <b>Joint Training</b>。如果是各自練好，最後才把答案合在一起，那叫<b>集成</b>（Ensemble），是不一樣的做法。</p>
+<div class="key"><b>這課學到：</b>寬和深是一個模型的兩個部分，一起訓練。</div></section>
+
+<section data-t="真的會用在哪裡？"><p class="part">第三部分：回到真實世界</p><h2></h2>
+<p>寬深模型是 Google 在 2016 年發表的，用在 <b>Google Play 商店推薦 App</b>。跟早餐店很像：</p>
+<div class="tw"><table><tr><th>早餐店</th><th>Google Play</th></tr><tr><td>客人點了蛋餅</td><td>使用者裝過某個 App</td></tr><tr><td>要不要推薦豆漿</td><td>要不要推薦另一個 App</td></tr><tr><td>會不會買</td><td>會不會安裝</td></tr></table></div>
+<p>它適合<b>資料很多、類別也很多</b>的情況，例如推薦商品、猜廣告會不會被點。資料很少時，用簡單的模型通常就夠了。</p>
+<div class="key"><b>這課學到：</b>看到寬深模型，先想到「推薦系統」。</div></section>
+
+<section data-t="它跟特徵交叉差在哪？"><h2></h2>
+<p>這是第 2 題的陷阱。兩個名詞常常一起出現，因為阿記筆記本裡的「蛋餅＋豆漿」，<b>就是一種特徵交叉</b>！</p>
+<div class="tw"><table><tr><th></th><th>特徵交叉</th><th>寬深模型</th></tr><tr><td>它是什麼</td><td>整理線索的<b>技巧</b></td><td>一整台<b>機器</b></td></tr><tr><td>像什麼</td><td>把麵包和火腿夾成三明治</td><td>整間早餐店</td></tr><tr><td>做什麼</td><td>「星期一」＋「8 點」變成「星期一 8 點」</td><td>吃進線索，猜出答案</td></tr></table></div>
+<p>寬的部分常常<b>會用到</b>特徵交叉做好的線索。但是「會用到三明治的店」，不等於「三明治」。</p>
+<div class="quiz" data-ok="0" data-why="把兩個欄位合成一條新線索，是整理線索的技巧，也就是特徵交叉。"><p><b>換你試：</b>把「下雨」和「下班時間」合成「下雨的下班時間」，這是什麼？</p><button>特徵交叉</button><button>寬深模型</button></div>
+<div class="key"><b>這課學到：</b>特徵交叉是技巧，寬深模型是機器。</div></section>
+
+<section data-t="回去解第 2 題"><p class="part">第四部分：考試</p><h2></h2>
+<p>先把整個故事走一遍：</p>
+<ol><li><b>寬</b>靠<b>記憶</b>，記得常見組合和例外。</li><li><b>深</b>靠<b>泛化</b>，沒看過的也能猜。</li><li>兩邊分數<b>加起來</b>，而且<b>一起訓練</b>。</li><li>它是<b>模型架構</b>，不是整理線索的技巧。</li></ol>
+<h3>題目：哪一種特徵工程技巧，最適合結合「星期幾」和「24 小時制時間」，來預測通勤時間？</h3>
+<p><b>(A) One-hot 編碼</b><br>✗ 不選。它只把一種線索翻譯成 0 和 1，沒有把兩種合起來。</p>
+<p><b>(B) 正規化</b><br>✗ 不選。它只改數字的大小，兩格還是兩格。</p>
+<p><b>(C) 特徵交叉</b><br>✓ 對。合成「星期一 8 點」這條新線索，就能看出尖峰時間。</p>
+<p><b>(D) 寬深模型</b><br>✗ 不選。題目問的是<b>技巧</b>，它卻是一整台<b>機器</b>。</p>
+<div class="quiz" data-ok="1" data-why="寬的部分負責記憶，深的部分負責泛化，兩個一起訓練。"><p><b>最後一題：</b>寬深模型為什麼要把兩個部分放在一起？</p><button>為了把資料壓到 0 和 1 之間</button><button>為了同時有記憶和泛化的能力</button></div>
+<div class="key"><b>考前只記這句：</b>寬是<b>記憶</b>，深是<b>泛化</b>；它是<b>模型</b>，不是特徵工程。</div>
+<p><a href="AI考試詳解.html#q2">去做第 2 題 →</a></p></section>
+
+<footer><button id="prev">← 上一課</button><button id="next" class="go">下一課 →</button></footer>
+</main><script>
+const $=i=>document.getElementById(i),S=[...document.querySelectorAll("section")];let c=Math.min(S.length,Math.max(1,parseInt(location.hash.slice(1))||1))-1,all=false;
+S.forEach((s,i)=>{const h=s.querySelector("h2");h.textContent=`第 ${i+1} 課　${s.dataset.t}`;h.tabIndex=-1;$("sel").add(new Option(`第 ${i+1} 課／共 ${S.length} 課　${s.dataset.t}`,i))});
+function show(m){S.forEach((s,i)=>s.hidden=!all&&i!=c);$("sel").value=c;$("prev").disabled=c==0;$("next").disabled=c==S.length-1;document.querySelector("footer").hidden=all;$("all").textContent=all?"一課一課看":"全部展開";if(m){try{history.replaceState(null,"","#"+(c+1))}catch(e){}const h=S[c].querySelector("h2");h.focus({preventScroll:true});if(all)h.scrollIntoView();else scrollTo(0,0)}}
+$("prev").onclick=()=>{c--;show(1)};$("next").onclick=()=>{c++;show(1)};$("sel").onchange=e=>{c=+e.target.value;show(1)};$("all").onclick=()=>{all=!all;show(1)};
+document.querySelectorAll(".quiz").forEach(q=>{const b=[...q.querySelectorAll("button")],p=document.createElement("p");p.setAttribute("aria-live","polite");q.append(p);b.forEach((x,i)=>x.onclick=()=>{b.forEach(y=>y.className="");const ok=i==q.dataset.ok;x.className=ok?"y":"n";p.innerHTML=ok?"<b>答對了！</b>"+q.dataset.why:"<b>還不對，再試一次。</b>回頭看看上面的例子。"})});
+const sg=n=>n>0?"＋"+n:n<0?"−"+-n:"0";
+function mix(){const w=+$("w").value,d=+$("d").value,p=Math.round(100/(1+Math.exp(-w-d)));$("wv").textContent=sg(w);$("dv").textContent=sg(d);$("out").innerHTML=`總分 ${sg(w+d)}，會買的機會<b>約 ${p}%</b>，${p>50?"推薦":p<50?"不推薦":"一半一半，很難決定"}`}
+$("w").oninput=$("d").oninput=mix;mix();
+{const ln=(a,b)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`,row=(n,x,g,y)=>Array.from({length:n},(_,i)=>[x+(i-(n-1)/2)*g,y]),out=[280,45],wide=row(7,130,34,235),deep=[row(4,430,48,235),row(4,430,48,175),row(3,430,48,115)];
+let l=wide.map(p=>ln(p,out)).join("")+deep[2].map(p=>ln(p,out)).join("");for(let k=0;k<2;k++)deep[k].forEach(a=>deep[k+1].forEach(b=>l+=ln(a,b)));
+$("net").innerHTML=l+[...wide,...deep.flat()].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="10"/>`).join("")+'<rect x="235" y="22" width="90" height="42" rx="8"/><text x="280" y="49">總分</text><text x="130" y="280">寬：很寬的一排</text><text x="430" y="280">深：一層又一層</text>'}
+show();
+</script></body></html>
