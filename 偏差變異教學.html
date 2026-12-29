@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>偏差與變異 超級新手教學</title>
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#1f2a28;--mute:#5d6b68;--line:#d9dfdc;--ac:#0f6b5c;--ok:#e2f3ea;--no:#fbe6e3;--neg:#b23a2b}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#151b1a;--card:#1e2625;--ink:#e6ecea;--mute:#9fb0ac;--line:#35413f;--ac:#5cc7b2;--ok:#173b2a;--no:#43211d;--neg:#f29a8d}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.9 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+main{max-width:720px;margin:auto;padding:22px 18px 60px}h1{font-size:28px;line-height:1.3;margin:10px 0}h2{font-size:26px;line-height:1.4;margin:6px 0 12px;outline:none}h3{font-size:20px;margin:26px 0 4px}p{margin:12px 0}
+a{color:var(--ac)}.mute,.part{color:var(--mute);font-size:16px}.part{margin:26px 0 0}
+.f,.key,.quiz{border-radius:8px;padding:12px 18px;margin:16px 0}.f{background:var(--card);border:1px solid var(--line)}.key{background:var(--ok)}.quiz{border:2px solid var(--ac)}.quiz p{margin:6px 0}
+.tw{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:17px;background:var(--card);font-variant-numeric:tabular-nums}td,th{border:1px solid var(--line);padding:8px 11px;text-align:left}.best>*{background:var(--ok);font-weight:700}
+button,select{font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px 16px;cursor:pointer}button:disabled{opacity:.45;cursor:default}.go{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.quiz button{margin:5px 8px 5px 0}.quiz .y{background:var(--ok);border-color:var(--ac)}.quiz .n{background:var(--no);border-color:var(--neg)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.bar select{flex:1;min-width:200px}footer{display:flex;justify-content:space-between;gap:10px;margin-top:34px}
+.darts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:16px 0}.darts div{text-align:center;font-size:17px;line-height:1.6}.darts svg{width:170px;display:block;margin:0 auto 4px}
+.st{display:grid;grid-template-columns:6em 1fr 4.5em;gap:10px;align-items:center;font-size:16px;margin:9px 0}.st>span:nth-child(2){display:flex;gap:2px}.st i{height:26px;font-style:normal;font-size:14px;line-height:26px;color:var(--bg);text-align:center;border-radius:3px}.b1{background:var(--ac)}.b2{background:var(--neg)}.lg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin:0 6px 0 12px;vertical-align:-1px}
+@media print{section[hidden]{display:block!important}.bar,footer{display:none}}
+</style></head><body><main>
+<a href="AI考試詳解.html#q5">← 回到第 5 題</a>
+<h1>偏差與變異 超級新手教學</h1>
+<p class="mute">不用先懂 AI，會加減就可以。一課只學一件事，懂了再按「下一課」。</p>
+<div class="bar"><select id="sel" aria-label="選擇課程"></select><button id="all">全部展開</button></div>
+
+<section data-t="冰店老闆的煩惱"><p class="part">第一部分：為什麼要猜</p><h2></h2>
+<p>你開了一家冰店。每天早上都要決定：<b>今天要準備幾支冰？</b></p>
+<div class="f">準備太多 → 賣不完，融化了<br>準備太少 → 客人買不到，走掉了</div>
+<p>所以你要猜，今天大概會賣幾支。猜得越準，損失越少。</p>
+<p>請注意，你要猜的是<b>今天</b>，不是昨天。昨天賣幾支，你早就知道了，不用猜。</p>
+<div class="key"><b>這課學到：</b>猜的目的，是猜對還沒發生的新日子。</div></section>
+
+<section data-t="從以前的紀錄找規律"><h2></h2>
+<p>怎麼猜呢？先翻開以前的紀錄本：</p>
+<div class="tw"><table><tr><th>氣溫</th><th>賣幾支冰</th></tr><tr><td>20 度</td><td>22</td></tr><tr><td>24 度</td><td>38</td></tr><tr><td>28 度</td><td>63</td></tr><tr><td>32 度</td><td>77</td></tr></table></div>
+<p>你發現了：<b>越熱，賣越多</b>。這就叫<b>規律</b>，就是常常會這樣的事。</p>
+<p>AI 學習也一樣：看以前的資料，找出規律，再去猜新的。</p>
+<div class="quiz" data-ok="1" data-why="越熱賣越多，30 度在 28 度和 32 度中間，所以大約是 63 到 77 中間。"><p><b>換你試：</b>30 度大概會賣幾支？</p><button>大約 20 支</button><button>大約 70 支</button></div>
+<div class="key"><b>這課學到：</b>看舊資料，找出規律，再猜新日子。</div></section>
+
+<section data-t="紀錄裡混著「運氣」"><h2></h2>
+<p>假設真正的規律是：20 度賣 20 支，<b>每熱 1 度，多賣 5 支</b>。</p>
+<p>那 28 度比 20 度多 8 度，8×5＝40，應該賣 20＋40＝60 支。可是紀錄寫 63 支，多了 3 支，為什麼？</p>
+<p>因為那天<b>剛好</b>有一家人路過，買了 3 支。這是<b>運氣</b>，下次 28 度，他們不一定會來。</p>
+<div class="tw"><table><tr><th>氣溫</th><th>規律</th><th>運氣</th><th>紀錄本上寫的</th></tr><tr><td>20 度</td><td>20</td><td>＋2</td><td>22</td></tr><tr><td>24 度</td><td>40</td><td>−2</td><td>38</td></tr><tr><td>28 度</td><td>60</td><td>＋3</td><td>63</td></tr><tr><td>32 度</td><td>80</td><td>−3</td><td>77</td></tr></table></div>
+<p>麻煩的是，紀錄本<b>只寫最後的數字</b>，不會告訴你哪些是規律、哪些是運氣。</p>
+<div class="key"><b>這課學到：</b>資料＝規律＋運氣。我們要學規律，不要學運氣。</div></section>
+
+<section data-t="三個員工來幫忙猜"><p class="part">第二部分：兩種猜錯的毛病</p><h2></h2>
+<p>你請了三個員工，看同一本紀錄，每個人的方法不一樣：</p>
+<div class="f"><b>阿懶：</b>「我懶得看氣溫，每天都猜平均數 50 支。」</div>
+<div class="f"><b>阿背：</b>「我把紀錄全部背起來。看哪天氣溫最接近，就照抄那天的數字。」</div>
+<div class="f"><b>阿中：</b>「我看出 20 度大約 20 支，每熱 1 度多 5 支。一點小差別，我就不管了。」</div>
+<p>先想一想：你覺得誰最會猜？下一課來考試。</p>
+<div class="key"><b>這課學到：</b>同一份資料，可以學得太少、太多，或剛剛好。</div></section>
+
+<section data-t="第一次考試：考舊的日子"><h2></h2>
+<p>先考紀錄本裡已經有的四天，看看每個人差幾支：</p>
+<div class="tw"><table><tr><th>氣溫（真的賣）</th><th>阿懶</th><th>阿背</th><th>阿中</th></tr><tr><td>20 度（22）</td><td>猜 50，差 28</td><td>猜 22，差 0</td><td>猜 20，差 2</td></tr><tr><td>24 度（38）</td><td>猜 50，差 12</td><td>猜 38，差 0</td><td>猜 40，差 2</td></tr><tr><td>28 度（63）</td><td>猜 50，差 13</td><td>猜 63，差 0</td><td>猜 60，差 3</td></tr><tr><td>32 度（77）</td><td>猜 50，差 27</td><td>猜 77，差 0</td><td>猜 80，差 3</td></tr><tr class="best"><td>平均差幾支</td><td>20</td><td>0</td><td>2.5</td></tr></table></div>
+<p>阿背一支都沒差，第一名！但等一下，這四天他都<b>背過答案</b>了。</p>
+<div class="key"><b>這課學到：</b>考舊題目，會背的人一定贏，但不代表他真的懂。</div></section>
+
+<section data-t="第二次考試：考新的日子"><h2></h2>
+<p>這次考三個<b>沒看過</b>的日子，這才是老闆真正需要的：</p>
+<div class="tw"><table><tr><th>氣溫（真的賣）</th><th>阿懶</th><th>阿背</th><th>阿中</th></tr><tr><td>21 度（26）</td><td>猜 50，差 24</td><td>抄 20 度的 22，差 4</td><td>猜 25，差 1</td></tr><tr><td>27 度（54）</td><td>猜 50，差 4</td><td>抄 28 度的 63，差 9</td><td>猜 55，差 1</td></tr><tr><td>31 度（76）</td><td>猜 50，差 26</td><td>抄 32 度的 77，差 1</td><td>猜 75，差 1</td></tr><tr class="best"><td>平均差幾支</td><td>18</td><td>約 4.7</td><td>1，最準</td></tr></table></div>
+<p>阿中變成第一名。阿背從「完全沒差」變成「差 4.7 支」，因為他連那天多買 3 支的運氣都抄下來了。</p>
+<div class="quiz" data-ok="2" data-why="老闆要準備今天的冰，所以要選猜新日子最準的人。"><p><b>換你試：</b>老闆應該用誰？</p><button>阿懶</button><button>阿背</button><button>阿中</button></div>
+<div class="key"><b>這課學到：</b>要看猜<b>新日子</b>準不準，不能只看舊日子。</div></section>
+
+<section data-t="把兩種毛病取名字"><h2></h2>
+<div class="tw"><table><tr><th></th><th>舊日子</th><th>新日子</th><th>毛病</th><th>名字</th></tr><tr><td>阿懶</td><td>很差</td><td>很差</td><td>學太少，連規律都沒學到</td><td><b>欠擬合</b></td></tr><tr><td>阿背</td><td>超好</td><td>變差</td><td>學太多，連運氣都背起來</td><td><b>過擬合</b></td></tr><tr class="best"><td>阿中</td><td>不錯</td><td>很好</td><td>沒毛病，只學規律</td><td>剛剛好</td></tr></table></div>
+<p>「擬合」就是「讓猜的數字貼近資料」。<b>欠</b>就是貼得不夠，<b>過</b>就是貼得太過頭。</p>
+<p>猜新題目也很準的能力，叫做<b>泛化能力</b>。阿中的泛化能力最好。</p>
+<div class="quiz" data-ok="0" data-why="連學過的都不會，就是學太少，也就是欠擬合。"><p><b>換你試：</b>練習題考 30 分，新考卷也考 30 分，是哪一種？</p><button>欠擬合</button><button>過擬合</button></div>
+<div class="key"><b>這課學到：</b>欠擬合＝沒學會；過擬合＝死背。</div></section>
+
+<section data-t="換一本紀錄本，會怎樣？"><p class="part">第三部分：偏差和變異登場</p><h2></h2>
+<p>我們知道有兩種毛病了。但要怎麼<b>量</b>出來呢？有一個好方法：<b>換紀錄本</b>。</p>
+<p>假設有三家冰店，規律都一樣，只是每天的運氣不同，所以三本紀錄的數字也有點不同。</p>
+<p>讓三個員工各看一本，猜一次 28 度；再換一本，再猜一次。28 度的規律是 <b>60 支</b>：</p>
+<div class="tw"><table><tr><th></th><th>看第 1 本</th><th>看第 2 本</th><th>看第 3 本</th></tr><tr><td>阿懶</td><td>50</td><td>51</td><td>49</td></tr><tr><td>阿背</td><td>63</td><td>54</td><td>66</td></tr><tr class="best"><td>阿中</td><td>60</td><td>59</td><td>61</td></tr></table></div>
+<p>先別急著算，用眼睛看看：</p>
+<div class="f">阿懶：每次都差不多，但<b>每次都離 60 很遠</b>。<br>阿背：在 60 附近，但<b>每次跳來跳去</b>。<br>阿中：每次都差不多，而且都很靠近 60。</div>
+<div class="key"><b>這課學到：</b>猜錯有兩種樣子，一種是「整體歪掉」，一種是「跳來跳去」。</div></section>
+
+<section data-t="偏差：整體歪了多少"><h2></h2>
+<p>先量「整體歪掉」。把三次猜的平均起來，看離 60 多遠：</p>
+<div class="tw"><table><tr><th></th><th>三次的平均</th><th>離 60 多遠</th></tr><tr><td>阿懶</td><td>(50＋51＋49)÷3＝50</td><td><b>10，歪很多</b></td></tr><tr><td>阿背</td><td>(63＋54＋66)÷3＝61</td><td>1，幾乎沒歪</td></tr><tr class="best"><td>阿中</td><td>(60＋59＋61)÷3＝60</td><td>0，沒歪</td></tr></table></div>
+<p>這個「平均起來，離正確答案多遠」，就叫做<b>偏差</b>，英文是 <b>Bias</b>。</p>
+<p>可以想成體重計沒歸零，每次都少 10 公斤。你量再多次，平均還是錯。</p>
+<p>阿懶的方法<b>太簡單</b>，根本不看氣溫，所以怎麼猜都是歪的。</p>
+<div class="key"><b>這課學到：</b>偏差高＝整體歪掉。通常是方法太簡單，也就是<b>欠擬合</b>。</div></section>
+
+<section data-t="變異：跳來跳去多少"><h2></h2>
+<p>再量「跳來跳去」。看三次裡，最大和最小差多少：</p>
+<div class="tw"><table><tr><th></th><th>最大</th><th>最小</th><th>差多少</th></tr><tr><td>阿懶</td><td>51</td><td>49</td><td>2，很穩</td></tr><tr><td>阿背</td><td>66</td><td>54</td><td><b>12，很會跳</b></td></tr><tr class="best"><td>阿中</td><td>61</td><td>59</td><td>2，很穩</td></tr></table></div>
+<p>這個「換一份資料，答案就變多少」，就叫做<b>變異</b>，英文是 <b>Variance</b>。</p>
+<p>阿背照抄紀錄本，紀錄本裡的運氣一變，他的答案就跟著變。</p>
+<p class="mute">正式的變異有另一個算法，會把「離平均多遠」平方後再平均。意思一樣，都是看散得多開。</p>
+<div class="quiz" data-ok="1" data-why="平均是 60，沒有歪，但 40 和 80 差很多，所以是變異高。"><p><b>換你試：</b>有人猜了 40、60、80，正確是 60。他的問題是？</p><button>偏差高</button><button>變異高</button></div>
+<div class="key"><b>這課學到：</b>變異高＝跳來跳去。通常是方法太複雜、死背，也就是<b>過擬合</b>。</div></section>
+
+<section data-t="用射飛鏢記住它"><h2></h2>
+<p>靶的正中心是正確答案，每支飛鏢是一次猜測：</p>
+<div class="darts" id="darts"></div>
+<div class="f"><b>偏差</b>看：整群飛鏢，離中心<b>遠不遠</b>？<br><b>變異</b>看：飛鏢彼此，散得<b>開不開</b>？</div>
+<p>兩個問題是分開的，所以會有四種組合。最好的是左上角：又準又集中。</p>
+<div class="quiz" data-ok="0" data-why="擠在一起表示變異低，但整群都離中心很遠，所以偏差高。"><p><b>換你試：</b>飛鏢全部擠在右上角，離中心很遠，是哪一種？</p><button>偏差高，變異低</button><button>偏差低，變異高</button></div>
+<div class="key"><b>這課學到：</b>偏差看「歪不歪」，變異看「散不散」。</div></section>
+
+<section data-t="為什麼叫「權衡」？"><p class="part">第四部分：找到剛剛好</p><h2></h2>
+<p>你可能會想：「那兩個都變低，不就好了？」</p>
+<p>問題是，它們常常像<b>蹺蹺板</b>，一邊下去，另一邊就上來：</p>
+<div class="f">方法越<b>簡單</b> → 越穩，但越容易歪 → 變異低，<b>偏差高</b><br>方法越<b>複雜</b> → 越不歪，但越容易死背 → 偏差低，<b>變異高</b></div>
+<p>下面把「歪掉造成的錯」和「亂跳造成的錯」疊在一起，越長代表錯越多：</p>
+<div id="stack"></div>
+<p>中間那個最短，總共錯最少。最左邊和最右邊都很長，只是原因不同。</p>
+<p><b>權衡</b>就是「兩邊都想要，但不能全拿，所以找一個最划算的地方」。英文是 <b>Tradeoff</b>。</p>
+<p class="mute">圖裡的數字是為了教學假設的。就算找到最好的地方，也還會剩一點錯，因為運氣誰都猜不到。</p>
+<div class="key"><b>這課學到：</b>權衡不是讓某一個變成 0，是讓<b>兩個加起來最小</b>。</div></section>
+
+<section data-t="生病了，怎麼治？"><h2></h2>
+<p>真的做 AI 時，只要比較「舊題目」和「新題目」的成績，就能看出是哪種病：</p>
+<div class="tw"><table><tr><th>舊題目</th><th>新題目</th><th>是什麼病</th><th>怎麼治</th></tr><tr><td>差</td><td>差</td><td>偏差高，欠擬合</td><td>換聰明一點的方法、多給有用的線索</td></tr><tr><td>很好</td><td>差很多</td><td>變異高，過擬合</td><td>多給資料、換簡單一點的方法、用罰款防止死背</td></tr><tr class="best"><td>好</td><td>也好</td><td>健康</td><td>不用治</td></tr></table></div>
+<p>「用罰款防止死背」就是第 4 題的 L1、L2！它讓模型變簡單一點，偏差可能會稍微變高，但變異會變低。<a href="L1L2教學.html" target="_blank" rel="noopener">想複習 L1、L2 →</a></p>
+<div class="quiz" data-ok="1" data-why="舊的好、新的差，是死背。資料變多，就比較難靠背的，也比較看得出真正的規律。"><p><b>換你試：</b>舊題目 99 分，新題目 55 分，要怎麼做？</p><button>換更複雜的方法</button><button>多給它一些資料</button></div>
+<div class="key"><b>這課學到：</b>兩種病的治法相反，要先看清楚是哪一種。</div></section>
+
+<section data-t="回去解第 5 題"><p class="part">第五部分：考試</p><h2></h2>
+<p>先把整個故事走一遍：</p>
+<ol><li>我們要猜準<b>新的日子</b>。</li><li>資料裡有<b>規律</b>，也有<b>運氣</b>。</li><li>學太少會整體歪掉：<b>偏差高，欠擬合</b>。</li><li>學太多會跳來跳去：<b>變異高，過擬合</b>。</li><li>兩邊像蹺蹺板，要找剛剛好，叫<b>權衡</b>。</li></ol>
+<h3>題目：偏差與變異權衡，主要用來解決哪一類問題？</h3>
+<p><b>(A) 資料來源限制，導致學到的資訊不足</b><br>✗ 不選。這像紀錄本缺了好幾頁，要去補資料。它說的是「資料怎麼收集」。</p>
+<p><b>(B) 測試資料和訓練資料高度重複，評估失準</b><br>✗ 不選。這像考卷跟練習題一樣，分數不能相信。它說的是「考試出題有問題」。</p>
+<p><b>(C) 類別分布不均，少數類別表現不佳</b><br>✗ 不選。這像 99 張狗的照片，只有 1 張貓。它說的是「資料數量不平均」。</p>
+<p><b>(D) 在偏差與變異之間取得平衡，避免過度擬合或欠擬合</b><br>✓ 對。不要像阿懶，也不要像阿背，要像阿中。</p>
+<div class="quiz" data-ok="1" data-why="偏差高配欠擬合，變異高配過擬合。考試最愛把這兩組對調。"><p><b>最後一題：</b>哪一組配對正確？</p><button>偏差高＝過擬合</button><button>變異高＝過擬合</button></div>
+<div class="key"><b>考前只記這句：</b>偏差高是<b>歪</b>，欠擬合；變異高是<b>散</b>，過擬合。</div>
+<p><a href="AI考試詳解.html#q5">去做第 5 題 →</a></p></section>
+
+<footer><button id="prev">← 上一課</button><button id="next" class="go">下一課 →</button></footer>
+</main><script>
+const $=i=>document.getElementById(i),S=[...document.querySelectorAll("section")];let c=Math.min(S.length,Math.max(1,parseInt(location.hash.slice(1))||1))-1,all=false;
+S.forEach((s,i)=>{const h=s.querySelector("h2");h.textContent=`第 ${i+1} 課　${s.dataset.t}`;h.tabIndex=-1;$("sel").add(new Option(`第 ${i+1} 課／共 ${S.length} 課　${s.dataset.t}`,i))});
+function show(m){S.forEach((s,i)=>s.hidden=!all&&i!=c);$("sel").value=c;$("prev").disabled=c==0;$("next").disabled=c==S.length-1;document.querySelector("footer").hidden=all;$("all").textContent=all?"一課一課看":"全部展開";if(m){try{history.replaceState(null,"","#"+(c+1))}catch(e){}const h=S[c].querySelector("h2");h.focus({preventScroll:true});if(all)h.scrollIntoView();else scrollTo(0,0)}}
+$("prev").onclick=()=>{c--;show(1)};$("next").onclick=()=>{c++;show(1)};$("sel").onchange=e=>{c=+e.target.value;show(1)};$("all").onclick=()=>{all=!all;show(1)};
+document.querySelectorAll(".quiz").forEach(q=>{const b=[...q.querySelectorAll("button")],p=document.createElement("p");p.setAttribute("aria-live","polite");q.append(p);b.forEach((x,i)=>x.onclick=()=>{b.forEach(y=>y.className="");const ok=i==q.dataset.ok;x.className=ok?"y":"n";p.innerHTML=ok?"<b>答對了！</b>"+q.dataset.why:"<b>還不對，再試一次。</b>回頭看看上面的例子。"})});
+const board=(p,n,m)=>'<div><svg viewBox="0 0 100 100" role="img" aria-label="'+n+'">'+[46,31,16].map(r=>'<circle cx="50" cy="50" r="'+r+'" fill="none" stroke="var(--mute)" stroke-width="1"/>').join("")+'<circle cx="50" cy="50" r="3" fill="var(--mute)"/>'+p.map(q=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.6" fill="var(--neg)"/>').join("")+'</svg><b>'+n+'</b><br>'+m+'</div>';
+$("darts").innerHTML=board([[46,46],[55,47],[49,56],[56,55],[43,53]],"偏差低、變異低","阿中：又準又穩")+board([[22,27],[78,35],[50,80],[34,66],[66,42]],"偏差低、變異高","阿背：平均在中心，但很散")+board([[74,24],[81,28],[75,33],[82,20],[70,29]],"偏差高、變異低","阿懶：很集中，但整群歪掉")+board([[52,14],[88,40],[70,58],[62,30],[90,16]],"偏差高、變異高","最糟：又歪又散");
+$("stack").innerHTML='<p class="lg mute"><i class="b1" style="margin-left:0"></i>偏差（歪）<i class="b2"></i>變異（散）</p>'+[["最簡單",10,1],["簡單",6,2],["剛剛好",3,3],["複雜",2,7],["最複雜",1,12]].map(r=>'<div class="st"><span>'+r[0]+'</span><span><i class="b1" style="width:'+r[1]*7+'%">'+r[1]+'</i><i class="b2" style="width:'+r[2]*7+'%">'+r[2]+'</i></span><b>共 '+(r[1]+r[2])+(r[0]=="剛剛好"?" ✓":"")+'</b></div>').join("");
+show();
+</script></body></html>
