@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L1、L2 超級新手教學</title>
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#1f2a28;--mute:#5d6b68;--line:#d9dfdc;--ac:#0f6b5c;--ok:#e2f3ea;--no:#fbe6e3;--neg:#b23a2b}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#151b1a;--card:#1e2625;--ink:#e6ecea;--mute:#9fb0ac;--line:#35413f;--ac:#5cc7b2;--ok:#173b2a;--no:#43211d;--neg:#f29a8d}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.9 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+main{max-width:720px;margin:auto;padding:22px 18px 60px}h1{font-size:28px;line-height:1.3;margin:10px 0}h2{font-size:26px;line-height:1.4;margin:6px 0 12px;outline:none}h3{font-size:20px;margin:26px 0 4px}p{margin:12px 0}
+a{color:var(--ac)}.mute,.part{color:var(--mute);font-size:16px}.part{margin:26px 0 0}
+.f,.key,.quiz{border-radius:8px;padding:12px 18px;margin:16px 0}.f{background:var(--card);border:1px solid var(--line)}.key{background:var(--ok)}.quiz{border:2px solid var(--ac)}.quiz p{margin:6px 0}
+.tw{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:17px;background:var(--card);font-variant-numeric:tabular-nums}td,th{border:1px solid var(--line);padding:8px 11px;text-align:left}.best>*{background:var(--ok);font-weight:700}
+button,select{font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px 16px;cursor:pointer}button:disabled{opacity:.45;cursor:default}.go{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.quiz button{margin:5px 8px 5px 0}.quiz .y{background:var(--ok);border-color:var(--ac)}.quiz .n{background:var(--no);border-color:var(--neg)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.bar select{flex:1;min-width:200px}footer{display:flex;justify-content:space-between;gap:10px;margin-top:34px}
+.sq{display:flex;flex-wrap:wrap;gap:26px;align-items:end;margin:16px 0}.sq div{text-align:center;font-size:16px}.g{display:grid;gap:2px;justify-content:center;margin-bottom:6px}.g i{width:19px;height:19px;background:var(--ac);border-radius:2px}
+@media print{section[hidden]{display:block!important}.bar,footer{display:none}}
+</style></head><body><main>
+<a href="AI考試詳解.html#q4">← 回到第 4 題</a>
+<h1>L1、L2 超級新手教學</h1>
+<p class="mute">不用先懂 AI，會加減乘就可以。一課只學一件事，懂了再按「下一課」。</p>
+<div class="bar"><select id="sel" aria-label="選擇課程"></select><button id="all">全部展開</button></div>
+
+<section data-t="我們每天都在猜"><p class="part">第一部分：學會猜</p><h2></h2>
+<p>早上出門，你看到天空很黑，心裡想：「等一下可能會下雨。」</p>
+<p>雨還沒有下，你怎麼知道？你不是真的知道，你是在<b>猜</b>。</p>
+<p>AI 常做的事也是猜：猜明天會不會下雨、猜房子賣多少錢、猜你想看哪部影片。</p>
+<p>這整份教學，我們只讓 AI 猜一件事：</p>
+<div class="f">猜同學這次<b>考試考幾分</b>。</div>
+<div class="key"><b>這課學到：</b>AI 在做的事，就是猜。</div></section>
+
+<section data-t="猜東西要靠線索"><h2></h2>
+<p>如果我問你：「我有一個同學，猜他考幾分？」你只能亂猜。</p>
+<p>如果我再告訴你：「他昨天讀書讀了 3 小時。」你就比較好猜了。</p>
+<p>「讀書幾小時」就是<b>線索</b>。線索就是幫助你猜的消息。</p>
+<p>但不是每個線索都有用：</p>
+<div class="tw"><table><tr><th>線索</th><th>對猜分數有用嗎？</th></tr><tr><td>讀書幾小時</td><td>有用</td></tr><tr><td>打電動幾小時</td><td>有用</td></tr><tr><td>有沒有穿紅襪子</td><td>沒用</td></tr></table></div>
+<p>你一看就知道襪子沒用。但請先記住一件事：<b>AI 不知道</b>。它不懂什麼是襪子，它只看得到數字。這件事後面很重要。</p>
+<div class="key"><b>這課學到：</b>猜東西要靠線索，但有些線索沒用。</div></section>
+
+<section data-t="一條線索，影響幾分？"><h2></h2>
+<p>知道「讀書有用」還不夠。讀 1 小時，到底會多幾分？</p>
+<p>假設完全沒讀書會考 50 分，每多讀 1 小時就多 5 分：</p>
+<div class="tw"><table><tr><th>讀書</th><th>怎麼算</th><th>猜幾分</th></tr><tr><td>0 小時</td><td>50</td><td>50</td></tr><tr><td>1 小時</td><td>50＋5</td><td>55</td></tr><tr><td>2 小時</td><td>50＋5＋5</td><td>60</td></tr><tr><td>3 小時</td><td>50＋5＋5＋5</td><td>65</td></tr></table></div>
+<p>加很多次 5 太慢，可以用乘法：3 小時就是 3×5＝15，再加原本的 50，就是 65。</p>
+<div class="quiz" data-ok="1" data-why="4×5＝20，再加 50，就是 70。"><p><b>換你試：</b>讀書 4 小時，猜幾分？</p><button>54 分</button><button>70 分</button><button>20 分</button></div>
+<div class="key"><b>這課學到：</b>每條線索都有一個數字，告訴我們它會改變幾分。讀書的數字是 5。</div></section>
+
+<section data-t="為什麼會有負數？"><h2></h2>
+<p>讀書會讓分數變高。那有沒有東西會讓分數<b>變低</b>？</p>
+<p>有，例如一直打電動。假設每多打 1 小時電動，就<b>少</b> 3 分。</p>
+<p>我們需要一種寫法，讓人一看就知道是「多」還是「少」：</p>
+<div class="f">多 5 分，寫成 <b>＋5</b><br>少 3 分，寫成 <b>−3</b></div>
+<p>就像電梯，＋1 是往上一樓，−1 是往下一樓。負號只是在說<b>方向是往下</b>。</p>
+<div class="quiz" data-ok="1" data-why="−3 會讓分數少 3 分，＋1 只讓分數多 1 分。改變 3 分比改變 1 分大。真正沒有影響的是 0。"><p><b>換你試：</b>哪一個讓分數改變比較多？</p><button>＋1</button><button>−3</button><button>一樣多</button></div>
+<div class="key"><b>這課學到：</b>負數不是「不重要」，是「往下」。不重要的是 0，因為什麼都沒改變。</div></section>
+
+<section data-t="給這個數字取名字"><h2></h2>
+<p>我們已經有這些數字：</p>
+<div class="tw"><table><tr><th>線索</th><th>每多 1，改變幾分</th></tr><tr><td>讀書</td><td>＋5</td></tr><tr><td>打電動</td><td>−3</td></tr><tr><td>紅襪子</td><td>0</td></tr></table></div>
+<p>每次都說「每多 1，改變幾分的那個數字」太長了。大家給它一個名字，叫做<b>權重</b>。</p>
+<p>所以「讀書的權重是 5」，意思就是「每多讀 1 小時，多 5 分」。就這樣，沒有別的秘密。</p>
+<h3>把線索一起用</h3>
+<p>小明讀書 4 小時，打電動 2 小時：</p>
+<div class="f">先寫沒讀書的分數：50<br>讀書加分：4×5＝20 → 50＋20＝70<br>電動扣分：2×3＝6 → 70−6＝<b>64</b></div>
+<p>所以我們猜小明考 64 分。</p>
+<div class="quiz" data-ok="0" data-why="權重是 0，表示有沒有穿襪子都改變 0 分，等於不看這條線索。"><p><b>換你試：</b>紅襪子的權重是 0，代表什麼？</p><button>完全不看襪子</button><button>穿襪子考 0 分</button></div>
+<div class="key"><b>這課學到：</b>權重＝這條線索每多 1，會改變幾分。</div></section>
+
+<section data-t="怎麼知道猜得好不好？"><p class="part">第二部分：學會猜得更準</p><h2></h2>
+<p>猜完以後，等考卷發下來，就能比一比：</p>
+<div class="tw"><table><tr><th>同學</th><th>我們猜</th><th>真的考</th><th>猜錯幾分</th></tr><tr><td>小明</td><td>64</td><td>66</td><td>2</td></tr><tr><td>小美</td><td>70</td><td>69</td><td>1</td></tr></table></div>
+<p>小明猜太低，小美猜太高，但都是猜錯。我們只管<b>差了幾分</b>，不管是太高還是太低。</p>
+<p>全部加起來：2＋1＝<b>3</b>。我們把它叫做「<b>猜錯分</b>」。</p>
+<p>注意，它跟考試分數不一樣：</p>
+<div class="tw"><table><tr><th></th><th>越大代表</th><th>我們希望它</th></tr><tr><td>考試分數</td><td>考得越好</td><td>越大越好</td></tr><tr><td>猜錯分</td><td>錯得越多</td><td><b>越小越好</b></td></tr></table></div>
+<div class="quiz" data-ok="0" data-why="猜錯分 0，就是每個人都猜對，一分都沒差。"><p><b>換你試：</b>猜錯分是 0，代表什麼？</p><button>全部猜對</button><button>全部猜錯</button></div>
+<div class="key"><b>這課學到：</b>猜錯分越小，代表猜得越準。</div></section>
+
+<section data-t="AI 怎麼找到權重？"><h2></h2>
+<p>前面說讀書的權重是 5，這個 5 是誰告訴我們的？其實沒有人知道，要<b>試出來</b>。</p>
+<p>先找兩位已經考完的同學：</p>
+<div class="f">阿光讀 1 小時，真的考 55 分<br>小花讀 2 小時，真的考 60 分</div>
+<p>沒讀書一樣是 50 分。現在一個一個試：</p>
+<div class="tw"><table><tr><th>試試看的權重</th><th>猜阿光（真的 55）</th><th>猜小花（真的 60）</th><th>猜錯分</th></tr><tr><td>3</td><td>53，差 2</td><td>56，差 4</td><td>2＋4＝6</td></tr><tr><td>4</td><td>54，差 1</td><td>58，差 2</td><td>1＋2＝3</td></tr><tr class="best"><td>5</td><td>55，差 0</td><td>60，差 0</td><td>0，最小</td></tr><tr><td>6</td><td>56，差 1</td><td>62，差 2</td><td>1＋2＝3</td></tr></table></div>
+<p>5 的猜錯分最小，所以選 5。</p>
+<p>AI 做的就是這件事，只是它算得很快，也會用聰明的方法找，不必每個數字都試。它不是「想」變好，是<b>人命令它：去找猜錯分最小的權重</b>。</p>
+<div class="key"><b>這課學到：</b>AI 學習，就是不斷換權重，找出猜錯分最小的那一組。</div></section>
+
+<section data-t="AI 被巧合騙了"><p class="part">第三部分：出問題了</p><h2></h2>
+<p>現在多一位同學阿傑，也多看一條線索「紅襪子」：</p>
+<div class="tw"><table><tr><th>同學</th><th>讀書</th><th>紅襪子</th><th>真的考</th></tr><tr><td>阿光</td><td>1 小時</td><td>沒有</td><td>55</td></tr><tr><td>小花</td><td>2 小時</td><td>沒有</td><td>60</td></tr><tr><td>阿傑</td><td>3 小時</td><td><b>有</b></td><td>67</td></tr></table></div>
+<p>阿傑讀 3 小時，照理說是 50＋15＝65 分。他多出來的 2 分，其實是<b>運氣好猜對一題</b>。</p>
+<p>但 AI 不知道什麼是運氣。它只看到：阿傑多 2 分，而且只有他穿紅襪子。於是它算了一下：</p>
+<div class="tw"><table><tr><th>襪子的權重</th><th>猜阿傑</th><th>猜錯分</th></tr><tr><td>0（不看襪子）</td><td>65</td><td>2</td></tr><tr class="best"><td>2（穿紅襪子加 2 分）</td><td>67</td><td>0，最小</td></tr></table></div>
+<p>我們命令它找猜錯分最小的，它就乖乖選了「穿紅襪子加 2 分」。<b>它沒有做錯事，是我們的命令有漏洞。</b></p>
+<div class="key"><b>這課學到：</b>只命令 AI「猜錯越少越好」，它會連巧合都相信。</div></section>
+
+<section data-t="相信巧合有什麼壞處？"><h2></h2>
+<p>來了一位新同學小安：讀書 2 小時，穿紅襪子，真的考 60 分。</p>
+<div class="tw"><table><tr><th>哪一個 AI</th><th>怎麼猜小安</th><th>差多少</th></tr><tr><td>相信襪子的 AI</td><td>50＋10＋2＝62</td><td>錯 2 分</td></tr><tr class="best"><td>不看襪子的 AI</td><td>50＋10＝60</td><td>完全猜對</td></tr></table></div>
+<p>奇怪吧？相信襪子的 AI，猜<b>舊同學</b>全部正確，猜<b>新同學</b>卻錯了。</p>
+<p>這很像把練習本的答案背下來。練習本考 100 分，換一張新考卷就不會了。</p>
+<p>這種「把練習題連巧合一起死背」的毛病，名字叫做<b>過擬合</b>。</p>
+<div class="f">我們要 AI，不是為了猜已經知道分數的舊同學，而是為了猜<b>還不知道分數的新同學</b>。所以過擬合是大問題。</div>
+<div class="quiz" data-ok="1" data-why="舊題目會，是因為背起來了；新題目不會，表示沒有真的懂。"><p><b>換你試：</b>哪一個是過擬合？</p><button>舊題目不會，新題目也不會</button><button>舊題目很厲害，新題目很差</button></div>
+<div class="key"><b>這課學到：</b>過擬合＝死背，舊的會，新的不會。L1 和 L2 就是為了減少這個毛病而出現的。</div></section>
+
+<section data-t="想一個辦法：用線索要付費"><p class="part">第四部分：L1 登場</p><h2></h2>
+<p>最簡單的想法是：「把沒用的線索刪掉就好。」</p>
+<p>可是真正的 AI 可能有一千條線索，<b>我們也不知道哪些沒用</b>。怎麼辦？</p>
+<h3>想像你在請幫手</h3>
+<p>有兩個人想來幫忙，你不知道誰厲害。你就說：「<b>每個人都要付薪水。</b>」用了以後再看划不划算：</p>
+<div class="tw"><table><tr><th>幫手</th><th>薪水</th><th>幫你賺到</th><th>結果</th></tr><tr><td>甲</td><td>10 元</td><td>30 元</td><td>賺 20 元，<b>留下</b></td></tr><tr><td>乙</td><td>4 元</td><td>2 元</td><td>虧 2 元，<b>不要</b></td></tr></table></div>
+<p>你從頭到尾都不用先知道誰厲害。算一算，答案就出來了。</p>
+<h3>線索也一樣</h3>
+<p>「薪水」就是罰款，「幫你賺到」就是少猜錯幾分。罰款不是說這條線索不好，是在問它：<b>你的幫忙，值得這個價錢嗎？</b></p>
+<div class="quiz" data-ok="1" data-why="它幫忙少錯 1 分，卻要付 5 分，不划算。"><p><b>換你試：</b>某條線索要付 5 分，只讓猜錯分少 1 分。要留嗎？</p><button>要留</button><button>不要留</button></div>
+<div class="key"><b>這課學到：</b>就是因為不知道誰有用，才要每條都收費，看誰值得。</div></section>
+
+<section data-t="真的算一次"><h2></h2>
+<p>先訂規矩：<b>權重每 1，收 2 分罰款。</b></p>
+<div class="f">讀書權重 5 → 罰款 5×2＝10<br>襪子權重 2 → 罰款 2×2＝4</div>
+<p>原本 AI 只看猜錯分。現在請它看兩個數字加起來：</p>
+<div class="f"><b>總扣分 ＝ 猜錯分 ＋ 罰款</b></div>
+<p>一樣用阿光、小花、阿傑，試四種選擇：</p>
+<div class="tw"><table><tr><th>用哪些線索</th><th>猜錯分</th><th>罰款</th><th>總扣分</th></tr><tr><td>都不用（每人都猜 50）</td><td>5＋10＋17＝32</td><td>0</td><td>32</td></tr><tr class="best"><td>只用讀書</td><td>2</td><td>10</td><td>12，最小</td></tr><tr><td>只用襪子</td><td>5＋10＋15＝30</td><td>4</td><td>34</td></tr><tr><td>讀書和襪子都用</td><td>0</td><td>14</td><td>14</td></tr></table></div>
+<p>第一名是「<b>只用讀書</b>」。襪子自己被淘汰了！</p>
+<p>看看為什麼：</p>
+<div class="f">讀書：付 10，讓猜錯分從 32 降到 2，少了 30 → <b>划算</b><br>襪子：付 4，讓猜錯分從 2 降到 0，少了 2 → <b>不划算</b></div>
+<h3>為什麼總扣分越小越好？</h3>
+<p>因為兩種壞事都算在裡面：<b>猜不準</b>會加分，<b>亂用線索</b>也會加分。總扣分最小，就是「猜得夠準，又沒有亂用線索」。</p>
+<div class="key"><b>這課學到：</b>有了罰款，AI 自己就會放棄不划算的襪子。</div></section>
+
+<section data-t="罰太少、罰太多會怎樣？"><h2></h2>
+<p>剛才是「每 1 收 2 分」。這個價錢是人訂的，換掉會怎樣？</p>
+<div class="tw"><table><tr><th>每 1 收多少</th><th>AI 的選擇</th><th>結果</th></tr><tr><td>0 分</td><td>讀書和襪子都用</td><td>罰太少，又被巧合騙了</td></tr><tr class="best"><td>2 分</td><td>只用讀書</td><td>剛剛好</td></tr><tr><td>10 分</td><td>什麼都不用</td><td>罰太多，連讀書都不敢用</td></tr></table></div>
+<p>收 10 分時，讀書要付 5×10＝50，卻只能幫忙少錯 30，所以連它也被放棄。每個人都猜 50 分，當然猜不準。這種「學得太少」叫<b>欠擬合</b>。</p>
+<p>所以你擔心的是對的：這個方法<b>也會判斷錯</b>。人們會試好幾種價錢，再拿新同學考考看，選最準的那個。</p>
+<p>這個「每 1 收多少」有個符號 <b>λ</b>，唸作 lambda。看到它就想「罰多重」。</p>
+<div class="key"><b>這課學到：</b>罰太少會死背，罰太多會學不到，要試出剛剛好。</div></section>
+
+<section data-t="恭喜，你已經學會 L1"><h2></h2>
+<p>剛才的收費方法，就叫做 <b>L1</b>。你已經會了，現在只是把名字貼上去。</p>
+<h3>還差一個小地方：負數怎麼收費？</h3>
+<p>打電動的權重是 −3，要收多少？</p>
+<p>它一樣有影響力，只是方向往下。所以拿掉負號，當成 3 來收費。</p>
+<p>如果不拿掉負號會怎樣？＋3 和 −3 加起來是 0，明明用了兩條線索，卻完全不用付錢，這樣不公平。</p>
+<p>「拿掉負號，只看有多大」有個名字，叫<b>絕對值</b>。−3 的絕對值是 3，5 的絕對值是 5。</p>
+<div class="f"><b>L1 的罰款 ＝ 把所有權重的絕對值加起來（再乘上 λ）</b><br>例如 5 和 −3：5＋3＝8</div>
+<div class="quiz" data-ok="2" data-why="拿掉負號：4＋2＋0＝6。"><p><b>換你試：</b>權重是 4、−2、0，λ 是 1。L1 罰款是多少？</p><button>2</button><button>8</button><button>6</button></div>
+<h3>把名字貼上去</h3>
+<div class="tw"><table><tr><th>你已經懂的</th><th>考試用的名字</th></tr><tr><td>用線索要付罰款，防止死背</td><td>正則化</td></tr><tr><td>按絕對值收罰款</td><td>L1 正則化</td></tr><tr><td>用 L1 來猜數字的方法</td><td>Lasso，套索迴歸</td></tr></table></div>
+<p>套索是牛仔套牛的繩圈。你可以想成：把沒用的線索套住，拉出去。</p>
+<div class="key"><b>這課學到：</b>L1 按絕對值收費，沒用的線索權重會變成 0。</div></section>
+
+<section data-t="先認識平方"><p class="part">第五部分：L2 登場</p><h2></h2>
+<p>學 L2 之前，只要多會一件事：<b>平方</b>。平方就是「自己乘自己」。</p>
+<div class="sq" id="sq"></div>
+<p>2 的平方，就是排成 2 排，每排 2 個，總共 4 個。3 的平方是 9 個。</p>
+<p>發現了嗎？數字變大一點點，平方就<b>變大很多</b>。</p>
+<h3>那很小的數字呢？</h3>
+<div class="f">0.1×0.1＝<b>0.01</b></div>
+<p>比 1 小的數字，平方以後反而<b>變得更小</b>。這是 L2 的祕密，請先記住。</p>
+<h3>負數呢？</h3>
+<div class="f">(−3)×(−3)＝<b>9</b></div>
+<p>負負得正，所以負號會自己不見，不用另外拿掉。</p>
+<div class="quiz" data-ok="1" data-why="4×4＝16。注意不是 4×2。"><p><b>換你試：</b>4 的平方是多少？</p><button>8</button><button>16</button></div>
+<div class="key"><b>這課學到：</b>平方讓大的變更大，讓比 1 小的變更小。</div></section>
+
+<section data-t="L2：換一種收費方法"><h2></h2>
+<p>L2 和 L1 的目的一樣，都是收罰款，避免死背。只有<b>收費方法</b>不同：</p>
+<div class="f">L1：權重是多少，就收多少<br>L2：權重的<b>平方</b>是多少，就收多少</div>
+<div class="tw"><table><tr><th>權重</th><th>L1 收</th><th>L2 收</th><th>感覺</th></tr><tr><td>4</td><td>4</td><td>16</td><td>L2 收超貴</td></tr><tr><td>3</td><td>3</td><td>9</td><td>L2 很貴</td></tr><tr><td>1</td><td>1</td><td>1</td><td>一樣</td></tr><tr><td>0.1</td><td>0.1</td><td>0.01</td><td>L2 幾乎免費</td></tr></table></div>
+<p>所以 L2 特別討厭<b>很大的權重</b>，會用力把它變小。但對<b>很小的權重</b>，它幾乎不收錢。</p>
+<p>這個方法叫 <b>Ridge</b>，中文是<b>嶺迴歸</b>，也叫脊迴歸。</p>
+<div class="key"><b>這課學到：</b>L2 按平方收費，大的收很貴，小的幾乎免費。</div></section>
+
+<section data-t="為什麼 L1 會變 0，L2 不會？"><p class="part">第六部分：比一比</p><h2></h2>
+<p>回到襪子。讀書的權重先固定是 5，我們只調整襪子的權重，價錢一樣是「每 1 收 2 分」。</p>
+<h3>先看 L1</h3>
+<div class="tw"><table><tr><th>襪子權重</th><th>猜錯分</th><th>罰款（權重×2）</th><th>加起來</th></tr><tr class="best"><td>0</td><td>2</td><td>0</td><td>2，最小</td></tr><tr><td>0.25</td><td>1.75</td><td>0.5</td><td>2.25</td></tr><tr><td>1</td><td>1</td><td>2</td><td>3</td></tr><tr><td>2</td><td>0</td><td>4</td><td>4</td></tr></table></div>
+<p>只要用一點點襪子就會虧，所以最好的權重是 <b>0</b>。</p>
+<h3>再看 L2</h3>
+<div class="tw"><table><tr><th>襪子權重</th><th>猜錯分</th><th>罰款（平方×2）</th><th>加起來</th></tr><tr><td>0</td><td>2</td><td>0</td><td>2</td></tr><tr class="best"><td>0.25</td><td>1.75</td><td>0.125</td><td>1.875，最小</td></tr><tr><td>1</td><td>1</td><td>2</td><td>3</td></tr><tr><td>2</td><td>0</td><td>8</td><td>8</td></tr></table></div>
+<p>用一點點襪子<b>幾乎免費</b>，還能少錯一些，所以 L2 留下 <b>0.25</b>。它從 2 變得很小，但沒有變成 0。</p>
+<p class="mute">為了讓表格簡單，這裡沒有把讀書的罰款寫進來，因為它每一列都一樣，不影響誰是第一名。</p>
+<div class="key"><b>L1 像門票：</b>一點點也要照價付錢，不值得就不進場，變成 0。<br><b>L2 像吃到越多越貴的餐廳：</b>吃一小口幾乎免費，所以大家都還會吃一小口。</div></section>
+
+<section data-t="回去解第 4 題"><p class="part">第七部分：考試</p><h2></h2>
+<p>先把整個故事走一遍：</p>
+<ol><li>AI 要<b>猜</b>，需要線索。</li><li>每條線索有<b>權重</b>，代表影響幾分。</li><li>AI 找猜錯最少的權重，卻會相信巧合，叫<b>過擬合</b>。</li><li>所以用線索要付<b>罰款</b>，叫正則化。</li><li><b>L1</b> 按絕對值收，沒用的變 0；<b>L2</b> 按平方收，大家都變小。</li></ol>
+<h3>現在看四個選項</h3>
+<p><b>(A) L1 權重個數愈多，愈可以提升正確率</b><br>✗ 錯。線索用越多，可能連襪子也相信了。</p>
+<p><b>(B) L2 稱為 Lasso 正則化</b><br>✗ 錯。L1 才是 Lasso（套索），L2 是 Ridge（嶺）。</p>
+<p><b>(C) L1 運用減少權重的絕對值來控制模型的複雜度</b><br>✓ 對。「複雜度」可以想成 AI 用了多少線索、用得多重。L1 按絕對值收費，AI 為了少付錢，就讓權重變小或變 0，用的線索少了，就變簡單了。</p>
+<p><b>(D) L2 較 L1 會將特徵權重趨近於零</b><br>✗ 錯。「特徵」就是線索。更會讓權重變成 0 的是 L1，它說反了。</p>
+<div class="quiz" data-ok="0" data-why="L1 會讓不划算的線索變成 0，等於自動幫你挑線索。"><p><b>最後一題：</b>有一千條線索，想讓 AI 自動丟掉沒用的，選哪個？</p><button>L1</button><button>L2</button></div>
+<div class="key"><b>考前只記這句：</b>L1 是 Lasso，會變 0；L2 是 Ridge，只變小。</div>
+<p class="mute">小補充：這裡的「猜錯分」是把差幾分直接加起來，比較好算。真正的 Lasso 和 Ridge 常用「差幾分的平方」，但想法相同。例子裡的同學和分數是為了教學編的。</p>
+<p><a href="AI考試詳解.html#q4">去做第 4 題 →</a></p></section>
+
+<footer><button id="prev">← 上一課</button><button id="next" class="go">下一課 →</button></footer>
+</main><script>
+const $=i=>document.getElementById(i),S=[...document.querySelectorAll("section")];let c=Math.min(S.length,Math.max(1,parseInt(location.hash.slice(1))||1))-1,all=false;
+S.forEach((s,i)=>{const h=s.querySelector("h2");h.textContent=`第 ${i+1} 課　${s.dataset.t}`;h.tabIndex=-1;$("sel").add(new Option(`第 ${i+1} 課／共 ${S.length} 課　${s.dataset.t}`,i))});
+function show(m){S.forEach((s,i)=>s.hidden=!all&&i!=c);$("sel").value=c;$("prev").disabled=c==0;$("next").disabled=c==S.length-1;document.querySelector("footer").hidden=all;$("all").textContent=all?"一課一課看":"全部展開";if(m){try{history.replaceState(null,"","#"+(c+1))}catch(e){}const h=S[c].querySelector("h2");h.focus({preventScroll:true});if(all)h.scrollIntoView();else scrollTo(0,0)}}
+$("prev").onclick=()=>{c--;show(1)};$("next").onclick=()=>{c++;show(1)};$("sel").onchange=e=>{c=+e.target.value;show(1)};$("all").onclick=()=>{all=!all;show(1)};
+document.querySelectorAll(".quiz").forEach(q=>{const b=[...q.querySelectorAll("button")],p=document.createElement("p");p.setAttribute("aria-live","polite");q.append(p);b.forEach((x,i)=>x.onclick=()=>{b.forEach(y=>y.className="");const ok=i==q.dataset.ok;x.className=ok?"y":"n";p.innerHTML=ok?"<b>答對了！</b>"+q.dataset.why:"<b>還不對，再試一次。</b>回頭看看上面的例子。"})});
+$("sq").innerHTML=[1,2,3,4].map(n=>`<div><span class="g" style="grid-template-columns:repeat(${n},19px)">${"<i></i>".repeat(n*n)}</span>${n}×${n}＝${n*n}</div>`).join("");
+show();
+</script></body></html>
