@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>找不到頁面</title>
+<script>
+// 舊的中文檔名網址，自動轉到新的短網址
+const M={'AI考試詳解.html':'','L1L2教學.html':'l1l2','偏差變異教學.html':'bias','寬深模型教學.html':'wide'};
+const p=location.pathname,i=p.lastIndexOf('/')+1;
+let n='';try{n=decodeURIComponent(p.slice(i))}catch(e){}
+if(n in M)location.replace(p.slice(0,i)+M[n]+location.hash);
+</script>
+</head><body><p>找不到這一頁。<a href="/ai-exam-guide/">回到 AI 考試 50 題詳解 →</a></p></body></html>
