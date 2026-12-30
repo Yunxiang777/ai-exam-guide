@@ -145,6 +145,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-of
 <p>打電動的權重是 −3，要收多少？</p>
 <p>它一樣有影響力，只是方向往下。所以拿掉負號，當成 3 來收費。</p>
 <p>如果不拿掉負號會怎樣？＋3 和 −3 加起來是 0，明明用了兩條線索，卻完全不用付錢，這樣不公平。</p>
+<p>放心，負號沒有真的不見。<b>只有算罰款時</b>看成 3，猜分數時還是用 −3。<a href="#18">看不懂？第 18 課慢慢講 →</a></p>
 <p>「拿掉負號，只看有多大」有個名字，叫<b>絕對值</b>。−3 的絕對值是 3，5 的絕對值是 5。</p>
 <div class="f"><b>L1 的罰款 ＝ 把所有權重的絕對值加起來（再乘上 λ）</b><br>例如 5 和 −3：5＋3＝8</div>
 <div class="quiz" data-ok="2" data-why="拿掉負號：4＋2＋0＝6。"><p><b>換你試：</b>權重是 4、−2、0，λ 是 1。L1 罰款是多少？</p><button>2</button><button>8</button><button>6</button></div>
@@ -184,7 +185,8 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-of
 <div class="tw"><table><tr><th>襪子權重</th><th>猜錯分</th><th>罰款（平方×2）</th><th>加起來</th></tr><tr><td>0</td><td>2</td><td>0</td><td>2</td></tr><tr class="best"><td>0.25</td><td>1.75</td><td>0.125</td><td>1.875，最小</td></tr><tr><td>1</td><td>1</td><td>2</td><td>3</td></tr><tr><td>2</td><td>0</td><td>8</td><td>8</td></tr></table></div>
 <p>用一點點襪子<b>幾乎免費</b>，還能少錯一些，所以 L2 留下 <b>0.25</b>。它從 2 變得很小，但沒有變成 0。</p>
 <p class="mute">為了讓表格簡單，這裡沒有把讀書的罰款寫進來，因為它每一列都一樣，不影響誰是第一名。</p>
-<div class="key"><b>L1 像門票：</b>一點點也要照價付錢，不值得就不進場，變成 0。<br><b>L2 像吃到越多越貴的餐廳：</b>吃一小口幾乎免費，所以大家都還會吃一小口。</div></section>
+<div class="key"><b>L1 像門票：</b>一點點也要照價付錢，不值得就不進場，變成 0。<br><b>L2 像吃到越多越貴的餐廳：</b>吃一小口幾乎免費，所以大家都還會吃一小口。</div>
+<p><a href="#18">L1 會丟掉沒用的，那為什麼還要 L2？第 18 課告訴你 →</a></p></section>
 
 <section data-t="回去解第 4 題"><p class="part">第七部分：考試</p><h2></h2>
 <p>先把整個故事走一遍：</p>
@@ -199,6 +201,39 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-of
 <p class="mute">小補充：這裡的「猜錯分」是把差幾分直接加起來，比較好算。真正的 Lasso 和 Ridge 常用「差幾分的平方」，但想法相同。例子裡的同學和分數是為了教學編的。</p>
 <p><a href="index.html#q4">去做第 4 題 →</a></p></section>
 
+<section data-t="兩個好問題：負號去哪了？為什麼還要 L2？"><p class="part">補充</p><h2></h2>
+<h3>問題一：−3 變成 3，不就和正數一樣了嗎？</h3>
+<p>先想一下坐計程車。往北走 3 公里，和往南走 3 公里：</p>
+<div class="tw"><table><tr><th></th><th>到哪裡</th><th>車錢</th></tr><tr><td>往北 3 公里</td><td>北邊</td><td>3 公里的錢</td></tr><tr><td>往南 3 公里</td><td>南邊</td><td>3 公里的錢</td></tr></table></div>
+<p>算車錢時，只看走多遠，不看方向。但是<b>車子還是往南開</b>，不會因為車錢一樣，就跑到北邊去。</p>
+<p>權重也一樣，它會用在<b>兩個不同的地方</b>：</p>
+<div class="f"><b>猜分數時</b>：用原本的 −3，負號還在。<br><b>算罰款時</b>：只是問「用得多重？」，所以看成 3。</div>
+<p>用小明算一次。他讀書 4 小時，打電動 2 小時，讀書的權重是 5：</p>
+<div class="tw"><table><tr><th>電動的權重</th><th>猜小明幾分</th><th>L1 罰款（λ 是 1）</th></tr><tr><td>−3</td><td>50＋20−6＝<b>64</b></td><td>5＋3＝8</td></tr><tr><td>＋3</td><td>50＋20＋6＝<b>76</b></td><td>5＋3＝8</td></tr></table></div>
+<p>罰款一樣，猜出來的分數卻差很多。<b>這就是正數和負數的區別，它一直都在。</b></p>
+<p>那 AI 會不會選錯邊？不會。電動其實會讓分數變低，選 ＋3 就會猜不準，<b>猜錯分</b>會變大。所以方向對不對，是猜錯分在管；用得多重，才是罰款在管。</p>
+<div class="quiz" data-ok="1" data-why="絕對值只在算罰款時用。猜分數時，還是用原本的 −3。"><p><b>換你試：</b>算完罰款以後，電動的權重是多少？</p><button>變成 ＋3</button><button>還是 −3</button></div>
+
+<h3>問題二：L1 會丟掉沒用的，那還要 L2 做什麼？</h3>
+<p>因為 L1 不知道誰「沒用」，它只會丟掉<b>不划算</b>的。有時候，它丟掉的東西其實有用。</p>
+<p><b>情況一：很多線索都有一點點用。</b></p>
+<p>例如「有沒有早睡」，只幫一點小忙。假設它的權重是 0.5，可以少猜錯 0.8 分，價錢一樣是每 1 收 2 分：</p>
+<div class="tw"><table><tr><th></th><th>罰款</th><th>幫忙少錯</th><th>結果</th></tr><tr><td>L1</td><td>0.5×2＝1</td><td>0.8</td><td>虧 0.2，丟掉</td></tr><tr class="best"><td>L2</td><td>0.5×0.5×2＝0.5</td><td>0.8</td><td>賺 0.3，留下</td></tr></table></div>
+<p>丟掉一條小線索還好。但如果有一百條這種小線索，全部丟掉就可惜了。L2 會把它們都留下來，<b>每條用一點點</b>。</p>
+<p><b>情況二：兩條線索說的是同一件事。</b></p>
+<p>媽媽和哥哥都幫你記「今天讀書幾小時」。兩本記錄一樣，所以兩個權重加起來是 5，就能猜準。要怎麼分？</p>
+<div class="tw"><table><tr><th>媽媽、哥哥的權重</th><th>L1 收</th><th>L2 收</th></tr><tr><td>5 和 0</td><td>5＋0＝5</td><td>25＋0＝25</td></tr><tr class="best"><td>2.5 和 2.5</td><td>2.5＋2.5＝5</td><td>6.25＋6.25＝<b>12.5</b></td></tr></table></div>
+<p>L1 覺得兩種一樣貴，所以可能只留一個人。L2 覺得平分便宜很多，所以<b>兩個人都聽</b>。</p>
+<p>兩個人都聽有什麼好處？假設有一天你讀了 4 小時，應該考 70 分，但有一個人<b>記錯</b>，寫成 6 小時：</p>
+<div class="tw"><table><tr><th></th><th>怎麼猜</th><th>差多少</th></tr><tr><td>只聽一個人，剛好是記錯的那個</td><td>50＋6×5＝80</td><td>錯 10 分</td></tr><tr class="best"><td>兩個人都聽，各 2.5</td><td>50＋4×2.5＋6×2.5＝75</td><td>錯 5 分</td></tr></table></div>
+<p>只聽一個人，運氣好會聽到記對的那個，但你事先不知道誰會記錯。兩個都聽，就不會一次錯太多，比較<b>穩</b>。</p>
+<h3>那到底選哪一個？</h3>
+<div class="tw"><table><tr><th>你的情況</th><th>選</th></tr><tr><td>很多線索大概沒用，想挑出少少幾條</td><td>L1</td></tr><tr><td>大部分線索都有一點用，或有些線索很像</td><td>L2</td></tr></table></div>
+<p>L2 也有缺點：像紅襪子那種真的沒用的，它也會留下一點點。所以兩個<b>沒有誰比較好，只有適不適合</b>。不確定時，兩種都試，看誰猜新同學比較準。</p>
+<div class="quiz" data-ok="1" data-why="每條都有一點用，丟掉可惜。L2 會全部留下，每條用一點點。"><p><b>換你試：</b>有 20 條線索，你覺得每條都有一點用，先試哪個？</p><button>L1</button><button>L2</button></div>
+<div class="key"><b>這課學到：</b><br>1. 絕對值只用來算罰款，猜的時候負號還在。<br>2. L1 是挑幾條來用，L2 是大家都用一點。</div>
+<p><a href="#13">← 回第 13 課</a>　<a href="index.html#q4">去做第 4 題 →</a></p></section>
+
 <footer><button id="prev">← 上一課</button><button id="next" class="go">下一課 →</button></footer>
 </main><script>
 const $=i=>document.getElementById(i),S=[...document.querySelectorAll("section")];let c=Math.min(S.length,Math.max(1,parseInt(location.hash.slice(1))||1))-1,all=false;
@@ -207,5 +242,6 @@ function show(m){S.forEach((s,i)=>s.hidden=!all&&i!=c);$("sel").value=c;$("prev"
 $("prev").onclick=()=>{c--;show(1)};$("next").onclick=()=>{c++;show(1)};$("sel").onchange=e=>{c=+e.target.value;show(1)};$("all").onclick=()=>{all=!all;show(1)};
 document.querySelectorAll(".quiz").forEach(q=>{const b=[...q.querySelectorAll("button")],p=document.createElement("p");p.setAttribute("aria-live","polite");q.append(p);b.forEach((x,i)=>x.onclick=()=>{b.forEach(y=>y.className="");const ok=i==q.dataset.ok;x.className=ok?"y":"n";p.innerHTML=ok?"<b>答對了！</b>"+q.dataset.why:"<b>還不對，再試一次。</b>回頭看看上面的例子。"})});
 $("sq").innerHTML=[1,2,3,4].map(n=>`<div><span class="g" style="grid-template-columns:repeat(${n},19px)">${"<i></i>".repeat(n*n)}</span>${n}×${n}＝${n*n}</div>`).join("");
+addEventListener("hashchange",()=>{const n=parseInt(location.hash.slice(1));if(n>=1&&n<=S.length){c=n-1;show(1)}});
 show();
 </script></body></html>
